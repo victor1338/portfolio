@@ -6,12 +6,12 @@ const Home = () => (
   <section className="hero">
     <div className="shell hero-grid">
       <div>
-        <p className="hero-kicker">data science · cuhk · hong kong</p>
+        <p className="hero-kicker">backend · ai systems · hong kong</p>
         <h1>Victor Lee</h1>
         <p className="hero-lede">
-          <strong>Small, working things built with data.</strong> APIs, models
-          and interfaces — every project on this site actually runs, so feel
-          free to try them out.
+          <strong>Systems that put AI to work.</strong> Python backends,
+          model serving on Linux, and automation people actually use —
+          plus a shelf of demos that really run. Try them.
         </p>
         <div className="hero-actions">
           <Link to="/Project" className="btn btn-primary">See the work</Link>

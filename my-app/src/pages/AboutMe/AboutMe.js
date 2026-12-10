@@ -9,29 +9,40 @@ function AboutMe() {
         <h2>About</h2>
         <div className="prose">
           <p className="first">
-            This is Victor — a graduate of The Chinese University of Hong Kong,
-            at the very start of a data science journey.
+            This is Victor — a programmer at Kinetix Systems, building the
+            backends and pipelines that enterprise AI actually runs on.
+          </p>
+
+          <p>
+            My day job is the unglamorous half of AI: serving large models on
+            Linux (vLLM on RHEL, NVIDIA GPUs, dev through production),
+            designing and testing natural-language-to-SQL and RAG chatbot
+            workflows, and wiring approval automations into the tools a
+            business already lives in — Power Automate, SharePoint, Oracle.
           </p>
           <p>
-            I came to the field through a simple curiosity: how does data
-            change the way we understand the world? I am early in that
-            answer, and I would rather learn by shipping than by waiting —
-            so this site is a shelf of small, working experiments rather than
-            a brochure.
+            Before that I spent a term as an IT analyst on a bank-side
+            programme, translating between business users, developers and
+            vendors while a rewards platform was designed, tested and shipped.
+            It taught me that most "AI problems" are really interface and
+            process problems.
           </p>
           <p>
-            Each piece on the work page started as a question ("can a model
-            read my handwriting?", "what does a real API feel like from the
-            browser?") and ended as something you can click. That loop — ask,
-            build, measure, repeat — is the part I want to do professionally.
+            I came up through CUHK — a B.Sc. in Physics with a minor in
+            Computer Science — and I keep the physicist's habit: build the
+            smallest experiment that answers the question, then measure it.
+            The demos on this site are that habit, on display: live APIs, a
+            chat model you can poke, code you can click.
           </p>
 
           <aside className="bench">
-            <h3>On the bench right now</h3>
+            <h3>Currently exploring</h3>
             <ul>
-              <li><Link to="/Project/Mtg">MTG card search · Scryfall API</Link></li>
-              <li><Link to="/Digit">Digit recognition · neural net</Link></li>
-              <li><Link to="/Curd">Comment board · CRUD backend</Link></li>
+              <li>Model Context Protocol servers</li>
+              <li>RAG evaluation, beyond vibes</li>
+              <li>
+                <Link to="/Project">Work &amp; demos on this site</Link>
+              </li>
             </ul>
           </aside>
         </div>

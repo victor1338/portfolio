@@ -5,7 +5,7 @@ import "../App.css";
 const Navbar_ = () => (
   <header className="site-head">
     <div className="shell">
-      <NavLink to="/portfolio" className="wordmark">
+      <NavLink to="/" className="wordmark">
         Victor Lee
       </NavLink>
       <nav className="site-nav" aria-label="Main">

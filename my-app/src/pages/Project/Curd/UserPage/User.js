@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import "../../../../App.css";
-import { dev } from '../../../../network';
+import { get, patch, remove } from '../../../../store';
 
 function User(props) {
-  const [commentID] = useState(useParams().commentID);
+  const commentID = useParams().commentID;
   const [comment, setcomment] = useState();
   const [loading, setloading] = useState(true);
+  const [found, setfound] = useState(true);
   const [create, Setcreate] = useState();
   const [update, Setupdate] = useState();
   const navigate = useNavigate();
@@ -17,70 +18,49 @@ function User(props) {
   }, [])
 
   const init = async () => {
-    await fetch(dev + "/comment/" + commentID)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        setcomment(data);
-        var create = new Date(data.create);
-        Setcreate(create.toString())
-        var update = new Date(data.update);
-        Setupdate(update.toString())
-      })
-      .catch(error => {
-        console.error('Error:', error);
-      });
+    setloading(true);
+    const data = await get(commentID);
+    if (data) {
+      setcomment(data);
+      setfound(true);
+      Setcreate(new Date(data.create).toString());
+      if (data.update) Setupdate(new Date(data.update).toString());
+    } else {
+      setfound(false);
+    }
     setloading(false);
   }
 
   async function handleDelete() {
-    try {
-      await fetch(dev + "/comment/" + commentID + "/", { method: "DELETE", headers: { "content-type": "application/json", } })
-        .then((response) => {
-          if (response.status === 404) {
-            navigate(-1)
-          }
-        })
-    } catch (error) {
-      navigate(-1);
-    };
-    navigate(-1);
-  }
-
-  const put = (comment) => {
-    var now = new Date();
-    var isoString = now.toISOString();
-    fetch(dev + "/comment/" + commentID + "/", {
-      method: "PATCH",
-      body: JSON.stringify({ comment: comment, update: isoString }),
-      headers: { "Content-Type": "application/json", }
-    })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        init()
-        return response.json();
-      })
-      .catch(error => {
-        console.error('Error:', error);
-      });
+    await remove(commentID);
+    navigate("/Curd");
   }
 
   const onFormSubmit = (e) => {
     e.preventDefault();
-    const comment = document.getElementById("comment").value;
-    put(comment)
+    const text = document.getElementById("comment").value.trim();
+    if (!text) return;
+    patch(commentID, text).then(init);
   }
 
   if (loading) {
     return (
       <section className="page">
         <div className="shell spinner-wrap"><div className="spinner" role="status" aria-label="Loading comment" /></div>
+      </section>
+    );
+  }
+
+  if (!found) {
+    return (
+      <section className="page">
+        <div className="shell">
+          <div className="project-head">
+            <Link to="/Curd" className="back-link">← All comments</Link>
+            <h1>Comment #{commentID} is gone</h1>
+            <p className="desc">It was deleted — from this browser at least. <Link to="/Curd">Back to the board.</Link></p>
+          </div>
+        </div>
       </section>
     );
   }
@@ -95,10 +75,10 @@ function User(props) {
 
         <div className="demo center-col">
           <div className="panel">
-            <h2 style={{ marginTop: 0 }}>{comment.commentname}</h2>
+            <h2 style={{ marginTop: 0 }}>{comment.comment}</h2>
             <p className="demo-note">
               Created {create && create.substring(4, 25)}<br />
-              Last updated {update && update.substring(4, 25)}
+              {update ? <>Last updated {update.substring(4, 25)}</> : 'Never edited'}
             </p>
             <button className="btn btn-danger" onClick={handleDelete}>Delete comment</button>
           </div>
@@ -106,7 +86,7 @@ function User(props) {
           <form onSubmit={onFormSubmit}>
             <label className="label" htmlFor="comment">Change comment</label>
             <div className="form-row">
-              <input id="comment" className="field" type="text" placeholder="Change the comment" />
+              <input id="comment" className="field" type="text" defaultValue={comment.comment} maxLength="280" />
               <button className="btn btn-primary" type="submit">Save</button>
             </div>
           </form>
