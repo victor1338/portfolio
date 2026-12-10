@@ -1,62 +1,75 @@
 import React from 'react';
-import {motion} from "framer-motion";
-import Card from 'react-bootstrap/Card';
-import "../../App.css";
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
 import { Link } from 'react-router-dom';
+import "../../App.css";
 
-const Projects=()=>{
+const Projects = () => (
+  <section className="page">
+    <div className="shell">
+      <h1 className="page-title">Selected work</h1>
+      <p className="page-intro">
+        Three demos, each wired to a live API or model. They are meant to be
+        used — open one and poke at it.
+      </p>
 
-    return (
-        <motion.div className="min-vh-100 bg-light py-5" initial={{opacity:0}} animate={{opacity:1}} transition={{duration:1}}>
-            <Container className="py-5">
-                <div className="text-center mb-5">
-                    <h2 className="display-4 fw-bold">My Projects</h2>
-                    <p className="lead text-muted">Here are some of the things I've been working on.</p>
-                </div>
-                <Row className="g-4">
-                    <Col md={6} lg={6}>
-                        <Card as={Link} to="/Project/Mtg" className="h-100 shadow-sm text-decoration-none border-0 project-card-hover">
-                            <Card.Body className="d-flex flex-column justify-content-center text-center p-5">
-                                <Card.Title className="fs-3 mb-3 fw-bold text-dark">Search for a MTG card</Card.Title>
-                                <Card.Text className="text-muted fs-5">A project fetching data from Scryfall with an API call</Card.Text>
-                            </Card.Body>
-                        </Card>                                                      
-                    </Col>
+      <div className="work-list">
+        <Link to="/Project/Mtg" className="work-row">
+          <div>
+            <h3>Search for a MTG card</h3>
+            <p className="desc">
+              Type-ahead card lookup built on the Scryfall API — autocomplete,
+              full oracle text and artwork, plus a random card on arrival.
+            </p>
+            <div className="chips">
+              <span className="chip">Scryfall API</span>
+              <span className="chip">autocomplete</span>
+              <span className="chip">React</span>
+            </div>
+          </div>
+          <span className="work-open">Open demo</span>
+        </Link>
 
-                    <Col md={6} lg={6}>
-                        <Card as={Link} to="/Curd" className="h-100 shadow-sm text-decoration-none border-0 project-card-hover">
-                            <Card.Body className="d-flex flex-column justify-content-center text-center p-5">
-                                <Card.Title className="fs-3 mb-3 fw-bold text-dark">CRUD function test</Card.Title>
-                                <Card.Text className="text-muted fs-5">A page to test if the backend works correctly</Card.Text>
-                            </Card.Body>
-                        </Card>
-                    </Col>
-                
-                    <Col md={6} lg={6}>
-                        <Card as={Link} to={'/Digit'} className="h-100 shadow-sm text-decoration-none border-0 project-card-hover">
-                            <Card.Body className="d-flex flex-column justify-content-center text-center p-5">
-                                <Card.Title className="fs-3 mb-3 fw-bold text-dark">Digit Recognition</Card.Title>
-                                <Card.Text className="text-muted fs-5">A trained neural network to recognize handwriting digits</Card.Text>
-                            </Card.Body>
-                        </Card>
-                    </Col>
-                    
-                    <Col md={6} lg={6}>                        
-                        <Card className="h-100 shadow-sm text-decoration-none border-0 project-card-hover">
-                            <Card.Body className="d-flex flex-column justify-content-center text-center p-5">
-                                <Card.Title className="fs-3 mb-3 fw-bold text-dark">Coming Soon</Card.Title>
-                                <Card.Text className="text-muted fs-5">New project will be released shortly...</Card.Text>
-                            </Card.Body>
-                        </Card>
-                    </Col>
-                </Row>
-            </Container>
-        </motion.div>
+        <Link to="/Digit" className="work-row">
+          <div>
+            <h3>Digit recognition</h3>
+            <p className="desc">
+              A trained neural network that reads digits drawn on a canvas and
+              returns a prediction with its confidence.
+            </p>
+            <div className="chips">
+              <span className="chip">neural network</span>
+              <span className="chip">canvas input</span>
+              <span className="chip">REST backend</span>
+            </div>
+          </div>
+          <span className="work-open">Open demo</span>
+        </Link>
 
-    )
-};
+        <Link to="/Curd" className="work-row">
+          <div>
+            <h3>CRUD comment board</h3>
+            <p className="desc">
+              A guestbook used to prove a backend end to end: create, read,
+              update and delete comments through the API.
+            </p>
+            <div className="chips">
+              <span className="chip">CRUD</span>
+              <span className="chip">REST backend</span>
+              <span className="chip">routing</span>
+            </div>
+          </div>
+          <span className="work-open">Open demo</span>
+        </Link>
+
+        <div className="work-row soon">
+          <div>
+            <h3>Next experiment</h3>
+            <p className="desc">Something new is on the bench — it lands here when it works.</p>
+          </div>
+          <span className="work-open">In the queue</span>
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
 export default Projects;

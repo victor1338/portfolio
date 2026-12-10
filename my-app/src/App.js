@@ -1,25 +1,19 @@
-import logo from './logo.svg';
 import './App.css';
 
-import Navbar_ from './Navbar/Navbar_';
-import "bootstrap/dist/css/bootstrap.min.css";
+import Navbar from './Navbar/Navbar_';
+import Footer from './components/Footer';
 import AnimateRoutes from './components/AnimateRoutes';
-
-
-import {
-  BrowserRouter as Router,
-  Routes,
-  useLocation,
-} from 'react-router-dom';
+import { BrowserRouter as Router } from 'react-router-dom';
 
 function App() {
   return (
     <Router>
-      <Navbar_/>
+      <Navbar />
       <main>
-        <AnimateRoutes/>
+        <AnimateRoutes />
       </main>
-  </Router>
+      <Footer />
+    </Router>
   );
 }
 

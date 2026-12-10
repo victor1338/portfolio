@@ -1,36 +1,43 @@
-import React, { useEffect } from 'react';
-import {motion} from "framer-motion";
-import { useState } from 'react';
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import "../../App.css";
 
 function AboutMe() {
+  return (
+    <section className="page">
+      <div className="shell about-grid">
+        <h2>About</h2>
+        <div className="prose">
+          <p className="first">
+            This is Victor — a graduate of The Chinese University of Hong Kong,
+            at the very start of a data science journey.
+          </p>
+          <p>
+            I came to the field through a simple curiosity: how does data
+            change the way we understand the world? I am early in that
+            answer, and I would rather learn by shipping than by waiting —
+            so this site is a shelf of small, working experiments rather than
+            a brochure.
+          </p>
+          <p>
+            Each piece on the work page started as a question ("can a model
+            read my handwriting?", "what does a real API feel like from the
+            browser?") and ended as something you can click. That loop — ask,
+            build, measure, repeat — is the part I want to do professionally.
+          </p>
 
-
-  return(
-  <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{duration:1}} className="min-vh-100 d-flex align-items-center bg-light py-5">
-    <Container className='bg-white p-5 rounded shadow-sm'>
-      <Row className="mb-4">
-        <Col>
-          <h1 className='display-4 fw-bold'>About Me</h1>
-        </Col>
-      </Row>
-      <Row className="mb-4">
-        <Col>
-          <h3 className='text-secondary'>This is Victor, graduated from The Chinese University of Hong Kong</h3>
-        </Col>
-      </Row>
-      <Row>
-        <Col>
-          <p className='lead fs-4'>Hello! I’m a newcomer to the world of data science, driven by a strong curiosity about how data can shape our understanding of the world.</p> 
-          <p className='lead fs-4'>Although I’m just starting my journey, I am eager to learn and explore the vast possibilities this field has to offer.</p>
-        </Col>
-      </Row>
-    </Container>
-  </motion.div>
-  )
-};
+          <aside className="bench">
+            <h3>On the bench right now</h3>
+            <ul>
+              <li><Link to="/Project/Mtg">MTG card search · Scryfall API</Link></li>
+              <li><Link to="/Digit">Digit recognition · neural net</Link></li>
+              <li><Link to="/Curd">Comment board · CRUD backend</Link></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default AboutMe;

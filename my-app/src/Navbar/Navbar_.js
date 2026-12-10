@@ -1,32 +1,22 @@
 import React from 'react';
-import {Link} from 'react-router-dom';
-import Navbar from 'react-bootstrap/Navbar';
-import Nav from 'react-bootstrap/Nav';
-import Container from 'react-bootstrap/Container';
-import "bootstrap/dist/css/bootstrap.min.css";
+import { NavLink } from 'react-router-dom';
 import "../App.css";
-const Navbar_ =() =>(
-<Navbar className="bg-body-tertiary" expand="lg" sticky="top">
-    <Container>
-      <Navbar.Brand as={Link} to="/portfolio" >Home</Navbar.Brand>
-      <Navbar.Toggle aria-controls="basic-navbar-nav" />
-      <Navbar.Collapse id="basic-navbar-nav">
-      <Nav className="me-auto">
-        <Nav.Link as={Link} to="/AboutMe">About Me</Nav.Link>
-        <Nav.Link as={Link} to="/Project">Works</Nav.Link>
-      </Nav>
-      </Navbar.Collapse>
-    </Container>
-  </Navbar>
-    );
+
+const Navbar_ = () => (
+  <header className="site-head">
+    <div className="shell">
+      <NavLink to="/portfolio" className="wordmark">
+        Victor Lee
+      </NavLink>
+      <nav className="site-nav" aria-label="Main">
+        <NavLink to="/AboutMe">About</NavLink>
+        <NavLink to="/Project">Work</NavLink>
+        <a href="https://github.com/victor1338" target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+);
 
 export default Navbar_;
-
-            
-{/* <div className='AboutMe'>
-<Link to="/AboutMe">AboutMe</Link>
-</div>
-<div className='cart'>
-<Link to="/cart">Cart</Link>
-</div> */}
-{/* <Link to="/">Home</Link> */}
