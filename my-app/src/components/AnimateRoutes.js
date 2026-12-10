@@ -3,6 +3,7 @@ import {
     useLocation,
     Route,
     Routes,
+    Navigate,
   } from 'react-router-dom';
 import AboutMe from '../pages/AboutMe/AboutMe';
 import Home from "../pages/Home/Home";
@@ -28,6 +29,7 @@ function AnimateRoutes(){
           <Route element={<User/> } path={"/comment/:commentID"} ></Route>
           <Route element={<Curd/> } path={"/Curd"} ></Route>
           <Route element={<DemoChat/> } path={"/Chat"} ></Route>
+          <Route element={<Navigate to="/" replace />} path={'*'} ></Route>
         </Routes>
     )
 }
